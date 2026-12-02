@@ -58,3 +58,8 @@ The GitHub Actions workflow runs dependency resolution, Dart analysis and a debu
 ## RustDesk reference
 
 RustDesk Flutter/Android code was used only as an architectural reference. This project remains `com.remote.two` and does not bundle the RustDesk Rust engine, FFI or protocol implementation. Review upstream licensing before reusing upstream code.
+
+
+## Android build toolchain (CI fix)
+
+The CI workflow pins Flutter 3.50.1 and uses Android Gradle Plugin 9.3.1 with Gradle 9.5.0. Kotlin compilation uses AGP built-in Kotlin; the legacy `org.jetbrains.kotlin.android` plugin has been removed. Java 17 remains configured in GitHub Actions.
