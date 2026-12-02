@@ -461,9 +461,10 @@ class RemoteInputService : AccessibilityService() {
                     AndroidKeyEvent.ACTION_UP
                 }
 
-                return connection.sendKeyEvent(
+                connection.sendKeyEvent(
                     AndroidKeyEvent(action, keyCode)
                 )
+                return true
             }
         }
 
