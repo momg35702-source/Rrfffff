@@ -1,3 +1,4 @@
+
 pluginManagement {
     def flutterSdkPath = {
         def properties = new Properties()
@@ -6,17 +7,30 @@ pluginManagement {
         assert path != null, 'flutter.sdk not set in local.properties'
         return path
     }()
+
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
+
 plugins {
     id 'dev.flutter.flutter-plugin-loader' version '1.0.0'
     id 'com.android.application' version '9.3.1' apply false
     id 'com.google.gms.google-services' version '4.4.2' apply false
 }
+
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories { google(); mavenCentral() }
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+
+    repositories {
+        google()
+        mavenCentral()
+    }
 }
+
 rootProject.name = 'RemoteTwo'
 include ':app'
