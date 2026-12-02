@@ -61,10 +61,10 @@ class SessionCoordinator {
     final uid = _uid;
     final ref = _sessions.child(sessionId);
     final result = await ref.runTransaction((current) {
-      if (current == null) return Transaction.abort();
-      final raw = current.value;
-      if (raw is! Map) return Transaction.abort();
-      final data = Map<dynamic, dynamic>.from(raw);
+      // Firebase Database's transaction callback receives the current value,
+      // not a DataSnapshot. It may be null or any JSON-compatible value.
+      if (current is! Map) return Transaction.abort();
+      final data = Map<dynamic, dynamic>.from(current);
       if (data['hostUid'] != uid || data['status'] != 'pending') return Transaction.abort();
       final expiry = (data['expiresAt'] as num?)?.toInt() ?? 0;
       if (expiry <= DateTime.now().millisecondsSinceEpoch) return Transaction.abort();
@@ -142,10 +142,10 @@ class SessionCoordinator {
   Future<void> closeSession(String sessionId) async {
     final ref = _sessions.child(sessionId);
     final result = await ref.runTransaction((current) {
-      if (current == null) return Transaction.abort();
-      final raw = current.value;
-      if (raw is! Map) return Transaction.abort();
-      final data = Map<dynamic, dynamic>.from(raw);
+      // Firebase Database's transaction callback receives the current value,
+      // not a DataSnapshot. It may be null or any JSON-compatible value.
+      if (current is! Map) return Transaction.abort();
+      final data = Map<dynamic, dynamic>.from(current);
       final uid = _uid;
       if (uid != data['hostUid'] && uid != data['requesterUid']) return Transaction.abort();
       data['status'] = 'closed';
