@@ -1,0 +1,38 @@
+name: Remote Two Android build
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Generate Gradle wrapper files from Flutter template
+        run: |
+          mkdir -p /tmp/flutter-wrapper-template
+          cd /tmp/flutter-wrapper-template
+          flutter create --platforms=android --org com.remote.two --project-name wrapper_seed .
+          cp android/gradlew "$GITHUB_WORKSPACE/android/gradlew"
+          cp android/gradlew.bat "$GITHUB_WORKSPACE/android/gradlew.bat"
+          cp android/gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/android/gradle/wrapper/gradle-wrapper.jar"
+          chmod +x "$GITHUB_WORKSPACE/android/gradlew"
+      - name: Install Flutter dependencies
+        run: flutter pub get
+      - name: Analyze Dart code
+        run: flutter analyze
+      - name: Build debug APK
+        run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remote-two-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk

@@ -1,0 +1,19 @@
+{
+  "project_info": {
+    "project_number": "356576744569",
+    "project_id": "comettttt-f9d56",
+    "storage_bucket": "comettttt-f9d56.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:356576744569:android:081da99e20a5d6cabe30a8",
+        "android_client_info": { "package_name": "com.remote.two" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "AIzaSyAbVDoiXecDK8E688vrdO2H0GRnVeIG1rg" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

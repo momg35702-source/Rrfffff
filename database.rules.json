@@ -1,0 +1,55 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "devices": {
+          "$deviceId": {
+            ".validate": "newData.hasChildren(['deviceId', 'label', 'platform', 'presence']) && newData.child('deviceId').val() === $deviceId"
+          }
+        }
+      }
+    },
+    "inbox": {
+      "$hostUid": {
+        ".read": "auth != null && auth.uid === $hostUid",
+        "$sessionId": {
+          ".write": "auth != null && ((!data.exists() && auth.uid === newData.child('requesterUid').val()) || (data.exists() && auth.uid === $hostUid && data.child('requesterUid').val() === newData.child('requesterUid').val()))",
+          ".validate": "newData.hasChildren(['requesterUid', 'hostUid', 'status', 'expiresAt']) && newData.child('hostUid').val() === $hostUid && (!data.exists() ? newData.child('requesterUid').val() === auth.uid : newData.child('requesterUid').val() === data.child('requesterUid').val())"
+        }
+      }
+    },
+    "sessions": {
+      "$sessionId": {
+        ".read": "auth != null && (auth.uid === data.child('requesterUid').val() || auth.uid === data.child('hostUid').val())",
+        ".write": "auth != null && ((!data.exists() && auth.uid === newData.child('requesterUid').val()) || (data.exists() && (auth.uid === data.child('requesterUid').val() || auth.uid === data.child('hostUid').val())))",
+        ".validate": "newData.hasChildren(['requesterUid', 'hostUid', 'status', 'expiresAt']) && (!data.exists() || (newData.child('requesterUid').val() === data.child('requesterUid').val() && newData.child('hostUid').val() === data.child('hostUid').val()))",
+        "status": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === 'pending') || (auth.uid === data.parent().child('hostUid').val() && data.val() === 'pending' && (newData.val() === 'approved' || newData.val() === 'denied')) || ((auth.uid === data.parent().child('hostUid').val() || auth.uid === data.parent().child('requesterUid').val()) && newData.val() === 'closed')"
+        },
+        "requesterUid": {
+          ".validate": "!data.exists() ? newData.val() === auth.uid : newData.val() === data.val()"
+        },
+        "hostUid": {
+          ".validate": "!data.exists() ? newData.isString() && newData.val() !== auth.uid : newData.val() === data.val()"
+        },
+        "signaling": {
+          "offer": {
+            ".validate": "newData.child('uid').val() === auth.uid && auth.uid === data.parent().parent().child('hostUid').val() && data.parent().parent().child('status').val() === 'approved'"
+          },
+          "answer": {
+            ".validate": "newData.child('uid').val() === auth.uid && auth.uid === data.parent().parent().child('requesterUid').val() && data.parent().parent().child('status').val() === 'approved'"
+          },
+          "candidates": {
+            "$uid": {
+              ".validate": "auth.uid === $uid && (auth.uid === data.parent().parent().parent().child('requesterUid').val() || auth.uid === data.parent().parent().parent().child('hostUid').val()) && data.parent().parent().parent().child('status').val() === 'approved'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

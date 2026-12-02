@@ -1,0 +1,37 @@
+{
+  "version": "0.8.0+8",
+  "applicationId": "com.remote.two",
+  "minSdk": 26,
+  "targetSdk": 35,
+  "sourceChanges": {
+    "implemented_in_source": [
+      "Host-originated WebRTC offer with MediaProjection getDisplayMedia video track",
+      "Requester remote video track rendering through RTCVideoRenderer",
+      "Bidirectional microphone tracks negotiated in the initial host offer/requester answer",
+      "Remote tap, long-press and swipe gestures mapped from contain-fit video coordinates",
+      "Opt-in plain-text clipboard messages over the ordered WebRTC DataChannel",
+      "Clipboard size limit and duplicate/echo suppression",
+      "Host-offer/requester-answer Firebase signaling role changes and matching database rules",
+      "Approved session participant and expiry validation for input and clipboard messages",
+      "Session state monitoring and expiry-triggered local transport shutdown",
+      "Disconnect closes session where authorized and revokes local input lease",
+      "Optional TURN configuration through dart-define values",
+      "Persistent visible foreground service with mediaProjection and microphone service types, started after both required user permissions"
+    ],
+    "not_included_or_limited": [
+      "TURN server deployment and live credentials",
+      "Internal Android system audio capture; only microphone-to-microphone audio is included",
+      "Guaranteed clipboard reads while backgrounded or device locked",
+      "Unrestricted privileged hardware key injection",
+      "File transfer and unattended access"
+    ]
+  },
+  "verification": {
+    "zip_integrity": "passed after archive creation",
+    "json_xml_validation": "passed",
+    "flutter_analyze": "not run; Flutter SDK unavailable in build environment",
+    "android_debug_build": "not run; Android/Flutter SDK unavailable in build environment",
+    "two_device_webrtc_test": "not run",
+    "android_8_to_16_device_matrix": "not run"
+  }
+}
