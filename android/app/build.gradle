@@ -1,32 +1,22 @@
 
 plugins {
-    id 'com.android.application'
-    id 'dev.flutter.flutter-gradle-plugin'
-    id 'com.google.gms.google-services'
+    id 'com.android.application' version '9.3.1' apply false
+    id 'com.google.gms.google-services' version '4.4.2' apply false
 }
 
-android {
-    namespace 'com.remote.two'
-    compileSdk 35
-
-    defaultConfig {
-        applicationId 'com.remote.two'
-        minSdk 26
-        targetSdk 35
-        versionCode 8
-        versionName '0.8.0'
+/*
+ * Remote Two:
+ * Ensure flutter_webrtc compiles against Android API 35.
+ * Its dependencies require API 34 or higher.
+ */
+subprojects { subproject ->
+    subproject.plugins.withId('com.android.library') {
+        if (subproject.name == 'flutter_webrtc') {
+            subproject.extensions.configure(
+                com.android.build.api.dsl.LibraryExtension
+            ) {
+                compileSdk = 35
+            }
+        }
     }
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-}
-
-flutter {
-    source '../..'
 }
