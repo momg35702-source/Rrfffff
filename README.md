@@ -1,12 +1,16 @@
-# Remote Two v8 — WebRTC screen, audio, input and clipboard session
+# Remote Two v8.1 — WebRTC screen, audio, input and clipboard session
 
 - App: **Remote Two**
 - Android application ID: `com.remote.two`
 - Minimum Android: API 26 (Android 8.0)
 - Target SDK: 35
-- Version: `0.8.0` (versionCode 8)
+- Version: `0.8.1` (versionCode 8)
 
 ## v8 changes
+
+### v8.1 CI correction
+
+The supplied GitHub Actions run failed during `flutter analyze` on two nullable `MutableData` transaction callback accesses in `session_coordinator.dart`. Both callbacks now abort safely when the transaction value is null before reading `.value`. The three curly-brace style notices reported in `home_screen.dart` and `remote_session_transport.dart` have also been corrected. The supplied run did not reach the Android APK build. This patch has not been rerun through GitHub Actions yet.
 
 - **Live screen video:** the approved host requests MediaProjection consent, starts a visible Android foreground service with `mediaProjection|microphone` types, then uses `getDisplayMedia()` from `flutter_webrtc` to add a screen video track to the WebRTC peer connection. The requester receives the track and renders it in the remote-view panel.
 - **Two-way microphone audio:** both devices request microphone permission and add audio tracks to the same peer connection. This is microphone-to-microphone communication; it does not capture Android internal/system playback audio.
@@ -49,7 +53,7 @@ flutter analyze
 flutter build apk --debug
 ```
 
-The GitHub Actions workflow runs dependency resolution, Dart analysis and a debug APK build on push/PR/manual dispatch. **This v8 source archive has not been compiled or tested on two physical Android devices in this environment.** Flutter/Dart/Android SDK tooling is not installed here, so I cannot honestly promise zero build errors or claim that live video/audio negotiation works on every Android 8–16 device. Run the workflow and test a host/requester pair before treating this as release-ready.
+The GitHub Actions workflow runs dependency resolution, Dart analysis and a debug APK build on push/PR/manual dispatch. **The nullable callback and style fixes are applied, but the corrected archive has not yet been rerun through GitHub Actions or compiled/tested on two physical Android devices.** Flutter/Dart/Android SDK tooling is not installed here, so I cannot honestly promise zero build errors or claim that live video/audio negotiation works on every Android 8–16 device. Run the workflow and test a host/requester pair before treating this as release-ready.
 
 ## RustDesk reference
 

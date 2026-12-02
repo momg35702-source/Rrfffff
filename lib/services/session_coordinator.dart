@@ -61,6 +61,7 @@ class SessionCoordinator {
     final uid = _uid;
     final ref = _sessions.child(sessionId);
     final result = await ref.runTransaction((current) {
+      if (current == null) return Transaction.abort();
       final raw = current.value;
       if (raw is! Map) return Transaction.abort();
       final data = Map<dynamic, dynamic>.from(raw);
@@ -141,6 +142,7 @@ class SessionCoordinator {
   Future<void> closeSession(String sessionId) async {
     final ref = _sessions.child(sessionId);
     final result = await ref.runTransaction((current) {
+      if (current == null) return Transaction.abort();
       final raw = current.value;
       if (raw is! Map) return Transaction.abort();
       final data = Map<dynamic, dynamic>.from(raw);

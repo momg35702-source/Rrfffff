@@ -93,9 +93,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _sendRemoteLongPress(LongPressStartDetails details, Size size) {
     final point = _mapRemotePoint(details.localPosition, size);
-    if (point != null) transport.sendInput('longPress', args: {
-      'x': point.dx, 'y': point.dy, 'durationMs': 850,
-    });
+    if (point != null) {
+      transport.sendInput('longPress', args: {
+        'x': point.dx, 'y': point.dy, 'durationMs': 850,
+      });
+    }
   }
 
   Future<void> sendRemoteText() => _run('Send keyboard text', () async {

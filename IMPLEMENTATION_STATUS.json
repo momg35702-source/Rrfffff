@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0+8",
+  "version": "0.8.1+8",
   "applicationId": "com.remote.two",
   "minSdk": 26,
   "targetSdk": 35,
@@ -27,10 +27,12 @@
     ]
   },
   "verification": {
-    "zip_integrity": "passed after archive creation",
-    "json_xml_validation": "passed",
-    "flutter_analyze": "not run; Flutter SDK unavailable in build environment",
-    "android_debug_build": "not run; Android/Flutter SDK unavailable in build environment",
+    "github_actions_log_reviewed": "failed at flutter analyze; two nullable transaction callback errors and three curly-brace style infos identified",
+    "nullable_transaction_callback_fix": "applied null guards in _changePending and closeSession before reading current.value",
+    "analyzer_style_fixes": "applied braces to all three if statements flagged by the supplied CI log",
+    "zip_integrity": "pending final archive validation",
+    "flutter_analyze": "not rerun locally; Flutter SDK unavailable",
+    "android_debug_build": "not run locally; Android/Flutter SDK unavailable",
     "two_device_webrtc_test": "not run",
     "android_8_to_16_device_matrix": "not run"
   }

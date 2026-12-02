@@ -193,7 +193,9 @@ class RemoteSessionTransport {
         final current = await _coordinator.getSession(id);
         final currentExpiry = (current['sessionExpiresAt'] as num?)?.toInt() ?? 0;
         if (current['status'] != 'approved' ||
-            currentExpiry <= DateTime.now().millisecondsSinceEpoch) await close();
+            currentExpiry <= DateTime.now().millisecondsSinceEpoch) {
+          await close();
+        }
       } catch (_) {
         await close();
       }
@@ -271,7 +273,9 @@ class RemoteSessionTransport {
     final channel = _input;
     final id = _sessionId;
     if (_closed || id == null || channel == null ||
-        channel.state != RTCDataChannelState.RTCDataChannelOpen) return false;
+        channel.state != RTCDataChannelState.RTCDataChannelOpen) {
+      return false;
+    }
     packet['sessionId'] = id;
     await channel.send(RTCDataChannelMessage(jsonEncode(packet)));
     return true;
